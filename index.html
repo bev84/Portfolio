@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bevin van Rooyen – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--card:#131315;--card2:#18181b;--text:#f2f4f7;--mute:#8d9097;--sky:#d0e2f3;--red:#eb0a1e;--gap:8px;--body:14px;--head:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:300 var(--body)/1.45 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:auto}
+h1,h2,h3{font-size:var(--head);font-weight:400;letter-spacing:0}
+p,li,dd,dt,label,input,select,button,span{font-size:var(--body)}
+
+/* ticker */
+.ticker{background:#000;overflow:hidden;white-space:nowrap;border-bottom:1px solid #1b1b1d}
+.ticker div{display:inline-flex;gap:28px;padding:7px 0;animation:tick 40s linear infinite}
+.ticker span{font-size:var(--body);font-weight:600;color:#fff}
+.ticker span::after{content:"▼";font-size:8px;margin-left:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--sky);color:#111;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{font-size:var(--body)}
+.nav nav a.on{border-bottom:1px solid #111}
+.soc{display:flex;gap:8px;margin-left:10px}
+.soc a{width:30px;height:30px;border-radius:50%;background:#1a1a1a;color:#fff;display:grid;place-items:center;font-size:var(--head);font-weight:600}
+.brand{font-size:var(--body)}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:minmax(260px,24%) 1fr;gap:var(--gap);padding:var(--gap)}
+aside{position:sticky;top:60px;align-self:start;display:flex;flex-direction:column;gap:var(--gap)}
+.id{padding:34px 24px 26px;text-align:left}
+.id h2{font-size:var(--body);font-weight:300;margin-bottom:12px;padding-bottom:12px;border-bottom:3px solid #3a3b3f;display:inline-block;min-width:80%}
+.id p{font-size:var(--body);line-height:1.6}
+.side{display:flex;align-items:center;gap:16px;background:var(--card);padding:14px;border-radius:2px;min-height:78px;transition:background .2s}
+.side:hover,.side.on{background:var(--card2)}
+.side img{width:56px;height:56px;flex:none}
+.side strong{font-size:var(--body);font-weight:300;flex:none;padding:0 6px}
+.side span{font-size:var(--body);color:var(--mute);line-height:1.3}
+main{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.card{background:var(--card);padding:34px 40px}
+.card h2{margin-bottom:16px;color:#fff}
+.card p+p{margin-top:16px}
+.card p,.card li{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.media{position:relative;overflow:hidden;background:#000}
+.media video,.media img{width:100%;height:100%;object-fit:cover}
+.media video{pointer-events:none}
+
+/* palette */
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.sw{padding:22px 26px;min-height:128px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sw h3{font-size:var(--head)}
+.sw ul{list-style:none;align-self:flex-end;text-align:left}
+.sw li{font-size:12px;line-height:1.35;color:inherit!important;opacity:.9}
+.sw.r{align-items:flex-start}
+.sw.r ul{margin-left:auto;text-align:right}
+
+/* media grids */
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:stretch}
+.mix .col{display:flex;flex-direction:column;gap:var(--gap)}
+.mix .col .media{flex:1}
+.mix .tall{height:100%}
+.info li{list-style:none;font-size:var(--body);padding:6px 0}
+.info p{font-size:var(--body)}
+.info a.ln{color:#4a86d8;font-size:var(--body)}
+.sm p{font-size:var(--body)}
+
+/* image 5: zoomed in, parallax on scroll */
+.px{aspect-ratio:1195/896}
+.px img{height:100%;transform:scale(1.9) translate3d(0,var(--py,0px),0);transform-origin:50% 50%;will-change:transform}
+
+/* image 7: loose spreads on the fabric texture, 25% smaller, click to enlarge */
+.spreads{background:#142533 url(assets/bg_texture.jpg) center top/100% auto repeat-y;padding:clamp(24px,5vw,80px) 0;display:flex;flex-direction:column;align-items:center;gap:clamp(0px,1vw,16px)}
+.spreads img{width:75%;height:auto;cursor:pointer;transition:transform .25s ease}
+.spreads img:hover{transform:scale(1.02)}
+@media (max-width:900px){.spreads img{width:88%}}
+
+.spreads img[src$="spread_2.webp"]{width:calc(75% * 1.1606);max-width:none}
+@media (max-width:900px){.spreads img[src$="spread_2.webp"]{width:calc(88% * 1.1606)}}
+
+.spreads img[src$="spread_6.webp"]{width:calc(75% * 1.15);max-width:none}
+@media (max-width:900px){.spreads img[src$="spread_6.webp"]{width:calc(88% * 1.15)}}
+
+/* full-size viewer */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw;overflow:auto;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain}
+.lb button{position:fixed;top:16px;right:20px;background:var(--sky);color:#111;border:0;padding:10px 22px;font-size:var(--body);cursor:pointer}
+.lb .nv{top:50%;transform:translateY(-50%);padding:14px 18px}
+.lb .pv{left:16px;right:auto}.lb .nx{right:16px}
+
+.dlk{display:inline-flex;align-items:center;gap:8px;color:var(--sky);border-bottom:1px solid var(--sky);padding-bottom:1px;transition:color .2s,border-color .2s}
+.dlk svg{flex:none}
+.dlk:hover,.dlk:focus-visible{color:#fff;border-color:#fff}
+/* fade in from black as sections scroll into view */
+.fx-on .fx{opacity:0;transition:opacity .7s ease-out}
+.fx-on .fx.in{opacity:1}
+@media (prefers-reduced-motion:reduce){.fx-on .fx{opacity:1;transition:none}}
+
+/* clients */
+.clients{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 54px;padding:64px 5vw;color:#e8e8e8}
+.clients span{font-size:var(--body);font-weight:600;letter-spacing:.02em;opacity:.9;white-space:nowrap}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:56px 8vw 120px}
+.contact h2{font-size:clamp(44px,6vw,84px);font-weight:600;line-height:.95;letter-spacing:-.045em;color:var(--sky);margin-bottom:26px}
+.contact .sub{font-size:28px;margin-bottom:22px;color:#e9eef4}
+.contact a{display:block;font-size:var(--body);margin-top:6px}
+form{display:flex;flex-direction:column;gap:18px;max-width:560px}
+label{display:block;color:#fff}
+label small{font-size:12px;color:var(--mute);display:block;line-height:1.3;margin-top:4px}
+label em{font-size:12px;font-style:normal;color:var(--mute);margin-left:4px}
+input,select{width:100%;margin-top:6px;background:transparent;color:#fff;border:0;border-bottom:2px solid #8a8b90;padding:8px 2px;font-family:inherit;font-weight:300;border-radius:0}
+select{border:1px solid #cfd2d6;padding:12px 12px;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+select option{background:#111}
+button{align-self:flex-start;background:transparent;color:#fff;border:1px solid #cfd2d6;padding:12px 38px;font-family:inherit;font-weight:300;cursor:pointer}
+button:hover{background:#fff;color:#000}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:static}
+  .nav nav a:not(.on){display:none}.nav nav a.on{display:none}
+  .two,.mix,.pal,.contact{grid-template-columns:1fr}
+  .card{padding:26px 22px}
+}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+
+/* landing */
+.show{position:relative;aspect-ratio:2000/1238;background:var(--card);overflow:hidden;margin-bottom:var(--gap)}
+.show .sl{position:absolute;inset:0;opacity:0}
+.show .sl.on{opacity:1}
+.show .sl img{width:100%;height:100%;object-fit:cover}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);align-items:start}
+.col{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.pc{display:block;background:var(--card);padding:30px 30px 30px;transition:background .25s}
+a.pc:hover,a.pc:focus-visible{background:#2b2b2f}
+.pc .cat{font-size:var(--head);color:var(--mute);display:block;margin-bottom:14px}
+.pc h3{font-size:18px;font-weight:300;line-height:1.2;color:#fff;margin-bottom:16px;letter-spacing:-.015em}
+.pc p{color:var(--mute)}
+.pc p+p{margin-top:14px}
+.pc img{margin-top:26px}
+.pc .ph{margin-top:26px;aspect-ratio:4/3;background:#202024}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}.show{aspect-ratio:16/10}.pc{padding:24px 20px}}
+@media (min-width:901px) and (max-width:1250px){.grid3{grid-template-columns:repeat(2,1fr)}.grid3 .col:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}}
+
+/* video / viewer */
+.vb{position:fixed;inset:0;z-index:100;background:rgba(5,6,8,.96);display:none;align-items:center;justify-content:center;padding:6vh 4vw;cursor:zoom-out}
+.vb.open{display:flex}
+.vb video{width:auto;height:auto;max-width:100%;max-height:100%;background:#000;pointer-events:none}
+.vb button{position:absolute;background:transparent;border:1px solid #cfd2d6;color:#fff;padding:10px 22px;cursor:pointer;font-family:inherit;font-weight:300}
+.vb .cl{top:18px;right:18px}.vb .nv{top:50%;transform:translateY(-50%);padding:10px 16px}.vb .pv{left:18px}.vb .nx{right:18px}
+
+@media (min-width:901px){
+aside{max-height:calc(100vh - 76px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;
+-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 110px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 110px),transparent 100%)}
+aside::-webkit-scrollbar{display:none}
+aside.end{-webkit-mask-image:none;mask-image:none}
+}
+
+/* clients marquee */
+.clients{display:block!important;padding:64px 0!important;overflow:hidden}
+.mq{display:flex;width:max-content;animation:mqs 60s linear infinite}
+.mqt{display:flex;align-items:center;gap:72px;padding-right:72px;flex:none}
+.mqt img{display:block;flex:none;opacity:.92}
+@keyframes mqs{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.mqt[aria-hidden]{display:none}.mqt{flex-wrap:wrap;justify-content:center;gap:28px 54px;padding:0 5vw}}
+/* header tweaks */
+.id h2{border-bottom-width:1px!important}
+.id{padding-left:max(24px,calc(5vw - var(--gap)))!important}
+.hero,.hero img{border-radius:0!important}
+.nav .brand{font-size:var(--body)}
+.mail{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.mail:hover,.mail:focus-visible{border-bottom-color:currentColor}
+#f .msg{font-size:var(--body);color:var(--sky);min-height:1.4em}
+#f button[disabled]{opacity:.6;cursor:default}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+</div></div>
+
+<header class="nav">
+  <a class="brand" href="index.html">Bevin van Rooyen</a>
+  <nav>
+    <a class="on" href="index.html">Work</a><a href="about.html">About</a><a href="about.html#offerings">Services</a><a href="#clients">Clients</a><a href="about.html#resume">Resume</a>
+    <div class="soc"><a href="https://www.linkedin.com/in/bevin-van-rooyen-92528b84/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></div>
+  </nav>
+</header>
+
+<div class="wrap" id="top">
+  <aside id="about">
+    <div class="card id">
+      <h2>Portfolio 2026</h2>
+      <p><a class="mail" href="mailto:Bevin.vanrooyen@gmail.com">Bevin.vanrooyen@gmail.com</a></p>
+      <p>+27 73 919 2062</p>
+    </div>
+    <a class="side" href="about.html"><strong>About</strong><span>Bringing ideas to life through design, creativity and storytelling.</span></a>
+    <a class="side" href="toyota.html"><img src="assets/BUTTONS-11.svg" alt="Toyota"><span>Driving innovation through a fresh take on automotive brochure design.</span></a>
+    <a class="side" href="ofi.html"><img src="assets/BUTTONS-12.svg" alt="ofi"><span>Reimagining a brand through fresh identity, character and strategy.</span></a>
+    <a class="side" href="otter.html"><img src="assets/BUTTONS-13.svg" alt="Project"><span>Creating a fresh visual identity through strategic design.</span></a>
+    <a class="side" href="ntt.html"><img src="assets/BUTTON-ntt.svg" alt="NTT DATA"><span>Energising teams and campaigns through motion and social content.</span></a>
+    <a class="side" href="aem.html"><img src="assets/BUTTON-aem.svg" alt="AEM"><span>Bringing words to life through bold kinetic typography.</span></a>
+    <a class="side" href="netts.html"><img src="assets/BUTTON-netts.svg" alt="NETTS"><span>Explaining network protection clearly through motion design.</span></a>
+    <a class="side" href="imoya.html"><img src="assets/BUTTON-imoya.svg" alt="Imoya Abunthu"><span>Rebranding the spirit of the people with African roots and a neutral palette.</span></a>
+    <a class="side" href="masav.html"><img src="assets/BUTTON-masav.svg" alt="MASAV SA"><span>Bringing three brands to life through identity, print, social and motion.</span></a>
+  </aside>
+
+<main id="work">
+<div class="show" id="show" aria-label="Featured work"><div class="sl on"><img src="assets/slides/s_01.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_02.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_03.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_04.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_05.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_06.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_07.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_08.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_09.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_10.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_11.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_12.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_13.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_14.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_15.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_16.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_17.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_18.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_19.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_20.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_21.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_22.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_23.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_24.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_25.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_26.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_27.jpg" alt=""></div><div class="sl"><img src="assets/slides/s_28.jpg" alt=""></div></div>
+<div class="grid3"><div class="col"><a class="pc" href="assets/cases/ntt_apac_sko.mp4" data-vid="assets/cases/ntt_apac_sko.mp4" role="button"><span class="cat">NTT Data</span><h3>Inspiring Teams Through Motion</h3><p>Created an internal motivational video for NTT DATA, combining motion graphics, typography and video editing to energise and inspire the team for the year ahead.</p><img src="assets/landing/lp_5.jpg" alt="Inspiring Teams Through Motion" loading="lazy"></a><a class="pc" href="otter.html"><span class="cat">Otter Estates</span><h3>Building a Fresh Brand Identity</h3><p>Led the visual rebrand of Otter Estates, developing a new logo and complete brand identity from the ground up.</p><p>The work included typography, colour palette, graphic elements and a distinctive visual language, bringing consistency and character to the company’s overall brand presence across its marketing and communication materials.</p><img src="assets/landing/lp_4.jpg" alt="Building a Fresh Brand Identity" loading="lazy"></a><a class="pc" href="https://thebighole.com" target="_blank" rel="noopener noreferrer"><span class="cat">Big Hole Museum – Kimberley</span><h3>Bringing History to Life Through Illustration</h3><p>Designed and illustrated bespoke artwork for the new Big Hole Museum in Kimberley, bringing local history to life through visual storytelling.</p><img src="assets/landing/lp_7.jpg" alt="Bringing History to Life Through Illustration" loading="lazy"></a><a class="pc" href="https://docs.google.com/presentation/d/e/2PACX-1vQuQxCzMRWcdjkg2JJbIQ-poIfUZSXVuYSg3Sqmes_-gflG_bli1IKOUKt8M9muNAHpM9hZMvbDTvA5/pub?start=true&loop=false&delayms=3000" target="_blank" rel="noopener noreferrer"><span class="cat">Engage App</span><h3>Engage | UI/UX Design</h3><p>Led the UI/UX design of the Engage App at Magnesium, working closely with the design and development departments from concept through to completion. Oversaw the visual direction, user interface and overall user experience, ensuring a cohesive design approach throughout development.</p><img src="assets/landing/lp_10.jpg" alt="Engage | UI/UX Design" loading="lazy"></a><a class="pc" href="https://lunaporcelain.co.za" target="_blank" rel="noopener noreferrer"><span class="cat">Madame Luna Candles</span><h3>Madame Luna | Product Photography</h3><p>Produced product photography for Madame Luna Candles, capturing imagery for social media and the online store. Focused on product styling, lighting and composition to showcase the range and maintain a consistent visual aesthetic across digital platforms.</p><img src="assets/landing/lp_13.jpg" alt="Madame Luna | Product Photography" loading="lazy"></a><a class="pc" href="https://www.dulux.co.za/en" target="_blank" rel="noopener noreferrer"><span class="cat">Dulux SA</span><h3>Social Media | Campaign Design</h3><p>Produced social media designs for Dulux South Africa’s marketing campaigns, developing promotional graphics and digital content while maintaining brand consistency across platforms.</p><p>Adapted campaign messaging, imagery and visual elements into engaging content for different audiences and formats.</p><img src="assets/landing/lp_16.jpg" alt="Social Media | Campaign Design" loading="lazy"></a><a class="pc" href="assets/cases/Logopaedie-Mini-CI.pdf" target="_blank" rel="noopener noreferrer"><span class="cat">Logopädie</span><h3>Bringing History to Life Through Illustration</h3><p>Designed and illustrated bespoke artwork for the new Big Hole Museum in Kimberley, bringing local history to life through visual storytelling.</p><img src="assets/landing/lp_19.jpg" alt="Bringing History to Life Through Illustration" loading="lazy"></a><div class="pc"><span class="cat">Sun International</span><h3>Visualising the Story Before Production</h3><p>Developed an illustrated storyboard for a Sun International advertising campaign, translating the creative concept into a sequence of visual scenes.</p><img src="assets/landing/lp_22.jpg" alt="Visualising the Story Before Production" loading="lazy"></div><a class="pc" href="assets/cases/United-Holdings-Corporate-ID.pdf" target="_blank" rel="noopener noreferrer"><span class="cat">United Holdings</span><h3>Consistent Brand Communication Across Platforms</h3><p>Produced a wide range of marketing material for United Holdings, including brochures, videos and social media content, maintaining the company’s established brand identity across every touchpoint.</p><img src="assets/landing/lp_25.jpg" alt="Consistent Brand Communication Across Platforms" loading="lazy"></a><div class="pc"><span class="cat">Mercedes-Benz</span><h3>Event Branding | Mercedes-Benz CLS Launch</h3><p>Handled the event branding for the Mercedes-Benz CLS launch in Johannesburg, developing marketing and event visuals that carried the brand identity across the launch experience.</p><p>Worked across promotional material and event applications to maintain a consistent, premium presentation.</p><img src="assets/landing/lp_28.jpg" alt="Event Branding | Mercedes-Benz CLS Launch" loading="lazy"></div></div><div class="col"><a class="pc" href="toyota.html"><span class="cat">Toyota</span><h3>Bringing the Toyota Brand to Print</h3><p>Designed sales brochures for the Toyota Corolla Cross and Rumion, combining art direction, typography and layout design.</p><img src="assets/landing/lp_2.jpg" alt="Bringing the Toyota Brand to Print" loading="lazy"></a><a class="pc" href="imoya.html"><span class="cat">Imoya Abunthu</span><h3>Building a Brand from the Ground Up</h3><p>Developed the complete brand identity for Imoya Abunthu from concept to completion, including the logo, typography, colour palette and supporting visual elements. Created a distinctive visual language to establish a recognisable and cohesive brand presence.</p><img src="assets/landing/lp_1.jpg" alt="Building a Brand from the Ground Up" loading="lazy"></a><a class="pc" href="https://www.maropeng.co.za" target="_blank" rel="noopener noreferrer"><span class="cat">Maropeng’s Museum</span><h3>Telling the Story of Human Origins</h3><p>Developed illustrated graphics and visual artwork for Maropeng’s museum exhibitions, translating history and heritage into engaging visitor displays.</p><p>Maropeng attracts hundreds of thousands of visitors annually, with historical figures indicating approximately 250,000 visitors per year, equivalent to around 685 visitors per day.</p><img src="assets/landing/lp_8.jpg" alt="Telling the Story of Human Origins" loading="lazy"></a><a class="pc" href="assets/cases/ntt_indycar_christian.mp4" data-vid="assets/cases/ntt_indycar_christian.mp4,assets/cases/ntt_indycar_nolan.mp4" role="button"><span class="cat">NTT Data · Indycar</span><h3>NTT DATA | INDYCAR Campaign</h3><p>Produced social media content for NTT DATA’s INDYCAR campaign, working with McLaren and its drivers to develop digital assets, promotional graphics and campaign visuals. Adapted racing photography, typography and brand elements into engaging content, maintaining consistency across campaign communications and social platforms.</p><img src="assets/landing/lp_11.jpg" alt="NTT DATA | INDYCAR Campaign" loading="lazy"></a><a class="pc" href="https://www.mbl.global" target="_blank" rel="noopener noreferrer"><span class="cat">MBL Global</span><h3>Brand Overhaul & Logo Redesign</h3><p>Led a complete brand refresh, including a redesigned logo and a new visual identity. Established the typography, colour palette and supporting brand elements, delivering a cohesive identity system and brand assets for the company to take forward.</p><img src="assets/landing/lp_14.jpg" alt="Brand Overhaul & Logo Redesign" loading="lazy"></a><a class="pc" href="assets/cases/ntt_nets_explainer.mp4" data-vid="assets/cases/ntt_nets_explainer.mp4" role="button"><span class="cat">NTT Data and Netts</span><h3>Explainer Video | Motion Design</h3><p>Produced an explainer video for NTT DATA and Nets, using motion graphics, video editing and kinetic typography to communicate the features and benefits of their network protection software in a clear and engaging way.</p><img src="assets/landing/lp_17.jpg" alt="Explainer Video | Motion Design" loading="lazy"></a><a class="pc" href="https://bioharmony-group.co.za" target="_blank" rel="noopener noreferrer"><span class="cat">Bio Harmony</span><h3>Bio Harmony | Packaging Design</h3><p>Developed packaging for Bio Harmony’s peptide pen range, translating the product identity into a cohesive visual system. Worked across typography, colour, layout and product information to establish a consistent look and feel, balancing visual appeal with clarity, readability and practical print requirements.</p><img src="assets/landing/lp_12.jpg" alt="Bio Harmony | Packaging Design" loading="lazy"></a><div class="pc"><span class="cat">Top Gear SA</span><h3>Digital Content for TopGear South Africa</h3><p>Produced a wide range of social media content, from campaign concepts and promotional graphics to editorial layouts and digital advertising.</p><p>Adapted photography, typography, video and brand elements into platform-specific formats, maintaining visual consistency while keeping content engaging, recognisable and suited to each channel.</p><img src="assets/landing/lp_23.jpg" alt="Digital Content for TopGear South Africa" loading="lazy"></div><div class="pc"><span class="cat">Photography</span><h3>Photography | Portraiture</h3><p>Alongside my design work, I have a strong interest in photography, particularly portraiture. I enjoy capturing people, character and expression through considered composition, lighting and an eye for detail.</p><img src="assets/landing/lp_26.jpg" alt="Photography | Portraiture" loading="lazy"></div><div class="pc"><span class="cat">Atvance</span><h3>Marketing Design | Static & Motion Graphics</h3><p>Produced a wide range of marketing material for Atvance Academy, spanning digital graphics, promotional campaigns and motion design. Worked across static and animated content, adapting messaging and visual elements for different platforms and communication needs while maintaining brand consistency.</p><img src="assets/landing/lp_29.jpg" alt="Marketing Design | Static & Motion Graphics" loading="lazy"></div></div><div class="col"><a class="pc" href="ofi.html"><span class="cat">Ofi</span><h3>Bringing the OFI 2.0 Brand to Life Through Motion</h3><p>Created a video presentation combining kinetic typography, motion graphics, video editing and imagery to communicate OFI’s new brand direction.</p><img src="assets/landing/lp_3.jpg" alt="Bringing the OFI 2.0 Brand to Life Through Motion" loading="lazy"></a><a class="pc" href="https://www.wits.ac.za" target="_blank" rel="noopener noreferrer"><span class="cat">WITS Biennial Review</span><h3>I’m a multimedia designer experience</h3><p>I’m a multimedia designer with 15+ years of experience across branding, graphic design, editorial and digital design.</p><img src="assets/landing/lp_6.jpg" alt="I’m a multimedia designer experience" loading="lazy"></a><div class="pc"><span class="cat">UJ University</span><h3>UJ | Social Media Design</h3><p>Produced a variety of social media content for the University of Johannesburg, covering campaigns, events, student communications and promotional material. Adapted the university’s brand identity across different digital formats, combining typography, imagery and layout to deliver consistent, engaging content across platforms.</p><img src="assets/landing/lp_9.jpg" alt="UJ | Social Media Design" loading="lazy"></div><a class="pc" href="assets/cases/aem_typographic.mp4" data-vid="assets/cases/aem_typographic.mp4" role="button"><span class="cat">AEM</span><h3>Kinetic Typography | Motion Design</h3><p>Created a kinetic type animation for AEM, a design agency, using typography, rhythm and timing to carry the message on its own. Every word was animated to move, morph and reveal with intent, keeping the type bold, legible and full of energy from the first frame to the last.</p><p>The project came through Gonzo agency.</p><img src="assets/landing/lp_20.jpg" alt="Kinetic Typography | Motion Design" loading="lazy"></a><a class="pc" href="https://www.instagram.com/room_2_learn/" target="_blank" rel="noopener noreferrer"><span class="cat">Room 2 Learn</span><h3>Educational Publishing | Book Cover Design</h3><p>Developed cover designs for Room 2 Learn’s workbooks and Young Innovator series, creating engaging, age-appropriate visuals for young learners. Combined illustration, typography and colour to give each publication its own identity while maintaining consistency across the series.</p><img src="assets/landing/lp_15.jpg" alt="Educational Publishing | Book Cover Design" loading="lazy"></a><div class="pc"><span class="cat">Tonal Board</span><h3>Web App | UI/UX & Product Design</h3><p>Developed a browser-based creative workspace for collecting, organising and arranging images, references and ideas in one place. Focused on the user interface and experience, making it easier to gather visual inspiration and explore concepts during brainstorming.</p><img src="assets/landing/lp_18.jpg" alt="Web App | UI/UX & Product Design" loading="lazy"></div><div class="pc"><span class="cat">Canterbury</span><h3>Corporate Identity | Brand Guidelines</h3><p>Reworked Canterbury’s corporate identity document, refining the layout, typography and visual presentation to establish a clear, consistent and professionally structured set of brand guidelines.</p><img src="assets/landing/lp_21.jpg" alt="Corporate Identity | Brand Guidelines" loading="lazy"></div><div class="pc"><span class="cat">Lutz</span><h3>Logo Design & Brand Communications</h3><p>Developed a new logo for Lutz, a Germany-based company, alongside a range of print and digital design work. Applied the visual identity across various marketing materials, ensuring consistency across both traditional and digital platforms.</p><img src="assets/landing/lp_24.jpg" alt="Logo Design & Brand Communications" loading="lazy"></div><div class="pc"><span class="cat">SRK Consulting</span><h3>Marketing & Exhibition Design</h3><p>Worked with SRK Consulting over several years, producing a wide range of marketing collateral, corporate communications and exhibition stand designs for annual industry events. Maintained their established corporate identity across print and event applications, adapting the brand to different formats, audiences and requirements.</p><img src="assets/landing/lp_27.jpg" alt="Marketing & Exhibition Design" loading="lazy"></div><div class="pc"><span class="cat">Phoenix</span><h3>Defining a New Brand Identity</h3><p>Established a new visual identity for Phoenix, covering the logo, typography, colour palette and supporting brand elements. The work extended across corporate identity applications and brand guidelines, providing the company with a consistent visual foundation.</p><img src="assets/landing/lp_30.jpg" alt="Defining a New Brand Identity" loading="lazy"></div></div></div>
+</main>
+</div>
+
+<section class="clients" id="clients" aria-label="Clients"><div class="mq"><div class="mqt"><img src="assets/logos/logo_01.svg" alt="" width="88" height="31" style="width:88px;height:31px;max-width:none"><img src="assets/logos/logo_02.svg" alt="" width="76" height="15" style="width:76px;height:15px;max-width:none"><img src="assets/logos/logo_03.svg" alt="" width="95" height="19" style="width:95px;height:19px;max-width:none"><img src="assets/logos/logo_04.svg" alt="" width="30" height="28" style="width:30px;height:28px;max-width:none"><img src="assets/logos/logo_05.svg" alt="" width="79" height="13" style="width:79px;height:13px;max-width:none"><img src="assets/logos/logo_06.svg" alt="" width="67" height="32" style="width:67px;height:32px;max-width:none"><img src="assets/logos/logo_07.svg" alt="" width="110" height="31" style="width:110px;height:31px;max-width:none"><img src="assets/logos/logo_08.svg" alt="" width="108" height="24" style="width:108px;height:24px;max-width:none"><img src="assets/logos/logo_09.svg" alt="" width="70" height="26" style="width:70px;height:26px;max-width:none"><img src="assets/logos/logo_10.svg" alt="" width="90" height="20" style="width:90px;height:20px;max-width:none"><img src="assets/logos/logo_11.svg" alt="" width="127" height="21" style="width:127px;height:21px;max-width:none"><img src="assets/logos/logo_12.svg" alt="" width="105" height="27" style="width:105px;height:27px;max-width:none"><img src="assets/logos/logo_13.svg" alt="" width="103" height="25" style="width:103px;height:25px;max-width:none"><img src="assets/logos/logo_14.svg" alt="" width="136" height="35" style="width:136px;height:35px;max-width:none"></div><div class="mqt" aria-hidden="true"><img src="assets/logos/logo_01.svg" alt="" width="88" height="31" style="width:88px;height:31px;max-width:none"><img src="assets/logos/logo_02.svg" alt="" width="76" height="15" style="width:76px;height:15px;max-width:none"><img src="assets/logos/logo_03.svg" alt="" width="95" height="19" style="width:95px;height:19px;max-width:none"><img src="assets/logos/logo_04.svg" alt="" width="30" height="28" style="width:30px;height:28px;max-width:none"><img src="assets/logos/logo_05.svg" alt="" width="79" height="13" style="width:79px;height:13px;max-width:none"><img src="assets/logos/logo_06.svg" alt="" width="67" height="32" style="width:67px;height:32px;max-width:none"><img src="assets/logos/logo_07.svg" alt="" width="110" height="31" style="width:110px;height:31px;max-width:none"><img src="assets/logos/logo_08.svg" alt="" width="108" height="24" style="width:108px;height:24px;max-width:none"><img src="assets/logos/logo_09.svg" alt="" width="70" height="26" style="width:70px;height:26px;max-width:none"><img src="assets/logos/logo_10.svg" alt="" width="90" height="20" style="width:90px;height:20px;max-width:none"><img src="assets/logos/logo_11.svg" alt="" width="127" height="21" style="width:127px;height:21px;max-width:none"><img src="assets/logos/logo_12.svg" alt="" width="105" height="27" style="width:105px;height:27px;max-width:none"><img src="assets/logos/logo_13.svg" alt="" width="103" height="25" style="width:103px;height:25px;max-width:none"><img src="assets/logos/logo_14.svg" alt="" width="136" height="35" style="width:136px;height:35px;max-width:none"></div></div></section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>got an idea or project in mind?</h2>
+    <p class="sub">Drop me a message</p>
+    <a class="mail" href="mailto:Bevin.vanrooyen@gmail.com">Bevin.vanrooyen@gmail.com</a>
+    <a href="tel:+27739192062">+27 73 919 2062</a>
+  </div>
+  <form id="f">
+    <label>Your Name <em>(required)</em><input name="name" required autocomplete="name"></label>
+    <label>Email <em>(required)</em><input name="email" type="email" required autocomplete="email"></label>
+    <label>Project Subject<small>please tell me as much as you can about the project, feel free to add links to your website and social media!</small>
+      <select name="subject"><option value="">Select an option</option><option>Brand identity</option><option>Brochure / print design</option><option>Motion graphics</option><option>Illustration</option><option>Other</option></select></label>
+    <label>Your budget <em>(required)</em><small>please keep in mind that brand identity projects begin at minimum of $3k</small>
+      <select name="budget" required><option value="">Select an option</option><option>$3k – $5k</option><option>$5k – $10k</option><option>$10k+</option></select></label>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<script>
+// Videos: silent, no controls, looping forever; restart if the browser ever pauses them
+const vids=[...document.querySelectorAll('video')];
+vids.forEach(v=>{v.muted=true;v.controls=false;v.loop=true;
+  v.addEventListener('ended',()=>{v.currentTime=0;v.play()});
+  v.addEventListener('pause',()=>{if(!document.hidden)v.play().catch(()=>{})});
+  v.addEventListener('contextmenu',e=>e.preventDefault());});
+const kick=()=>vids.forEach(v=>v.play().catch(()=>{}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+window.addEventListener('load',kick);
+// Image 5 parallax: the zoomed artwork drifts slower than the page as you scroll past
+(function(){const box=document.getElementById('px5');if(!box)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const img=box.querySelector('img');let t=false;
+  function upd(){t=false;const r=box.getBoundingClientRect(),vh=innerHeight;
+    const p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);
+    const max=box.clientHeight*0.2;
+    img.style.setProperty('--py',(Math.max(-1,Math.min(1,p))*-max)+'px');}
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd);img.addEventListener('load',upd);upd();})();
+// Form: sends the enquiry straight to Bevin's inbox with the subject "new potential client"
+(function(){const f=document.getElementById('f');if(!f)return;
+const to='Bevin.vanrooyen@gmail.com',SUBJ='new potential client';
+let msg=f.querySelector('.msg');if(!msg){msg=document.createElement('p');msg.className='msg';msg.setAttribute('role','status');f.appendChild(msg)}
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const d=new FormData(f),btn=f.querySelector('button[type=submit]');
+  if(d.get('_honey'))return;
+  const body={name:d.get('name'),email:d.get('email'),project_subject:d.get('subject')||'Not specified',budget:d.get('budget'),_subject:SUBJ,_template:'table',_captcha:'false'};
+  btn.disabled=true;msg.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw new Error('send failed');
+    f.reset();msg.textContent='Thank you, your message has been sent. I will be in touch soon.';
+  }catch(err){
+    msg.textContent='Opening your email app so you can send it directly…';
+    location.href='mailto:'+to+'?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(`Name: ${body.name}
+Email: ${body.email}
+Project: ${body.project_subject}
+Budget: ${body.budget}`);
+  }finally{btn.disabled=false}
+});})();
+</script>
+<script>
+// Fade each block in from black the first time it scrolls into view
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const els=[...document.querySelectorAll('main > *, .clients, .contact')];
+  document.documentElement.classList.add('fx-on');
+  els.forEach(e=>e.classList.add('fx'));
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:0.04,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+</script>
+<script>
+(function(){const s=[...document.querySelectorAll('#show .sl')];let i=0;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function go(){setInterval(()=>{s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},1000)}
+if(document.readyState==='complete')go();else addEventListener('load',go);})();
+</script>
+<div class="vb" id="vb" role="dialog" aria-modal="true" aria-label="Video viewer"><button type="button" class="cl">Close</button><button type="button" class="nv pv" aria-label="Previous video" hidden>&lsaquo;</button><button type="button" class="nv nx" aria-label="Next video" hidden>&rsaquo;</button></div>
+<script>
+(function(){
+const vb=document.getElementById('vb'),pv=vb.querySelector('.pv'),nx=vb.querySelector('.nx');let list=[],i=0,v=null;
+function play(n){i=(n+list.length)%list.length;if(v)v.remove();
+  v=document.createElement('video');v.src=list[i];v.muted=true;v.controls=false;v.autoplay=true;v.playsInline=true;v.disablePictureInPicture=true;
+  v.setAttribute('playsinline','');v.setAttribute('muted','');
+  if(list.length>1)v.addEventListener('ended',()=>play(i+1));else v.loop=true;
+  vb.insertBefore(v,vb.firstChild);v.play().catch(()=>{});}
+function open(l){list=l;vb.classList.add('open');document.body.style.overflow='hidden';pv.hidden=nx.hidden=l.length<2;play(0);}
+function close(){vb.classList.remove('open');document.body.style.overflow='';if(v){v.pause();v.remove();v=null;}}
+document.querySelectorAll('a[data-vid]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a.dataset.vid.split(','))}));
+vb.addEventListener('click',e=>{if(e.target.closest('.pv'))play(i-1);else if(e.target.closest('.nx'))play(i+1);else close();});
+addEventListener('keydown',e=>{if(!vb.classList.contains('open'))return;if(e.key==='Escape')close();if(list.length>1&&e.key==='ArrowLeft')play(i-1);if(list.length>1&&e.key==='ArrowRight')play(i+1);});
+})();
+</script>
+<script>
+(function(){const a=document.querySelector('aside');if(!a)return;
+function chk(){a.classList.toggle('end',a.scrollHeight-a.scrollTop-a.clientHeight<4)}
+a.addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
+const on=a.querySelector('.side.on');if(on&&a.scrollHeight>a.clientHeight){const r=on.getBoundingClientRect(),ar=a.getBoundingClientRect();if(r.bottom>ar.bottom-110)a.scrollTop=on.offsetTop-80;chk()}
+})();
+</script>
+</body>
+</html>

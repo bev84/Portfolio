@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bevin van Rooyen – About</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--card:#131315;--card2:#18181b;--text:#f2f4f7;--mute:#8d9097;--sky:#d0e2f3;--red:#eb0a1e;--gap:8px;--body:14px;--head:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:300 var(--body)/1.45 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:auto}
+h1,h2,h3{font-size:var(--head);font-weight:400;letter-spacing:0}
+p,li,dd,dt,label,input,select,button,span{font-size:var(--body)}
+
+/* ticker */
+.ticker{background:#000;overflow:hidden;white-space:nowrap;border-bottom:1px solid #1b1b1d}
+.ticker div{display:inline-flex;gap:28px;padding:7px 0;animation:tick 40s linear infinite}
+.ticker span{font-size:var(--body);font-weight:600;color:#fff}
+.ticker span::after{content:"▼";font-size:8px;margin-left:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--sky);color:#111;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{font-size:var(--body)}
+.nav nav a.on{border-bottom:1px solid #111}
+.soc{display:flex;gap:8px;margin-left:10px}
+.soc a{width:30px;height:30px;border-radius:50%;background:#1a1a1a;color:#fff;display:grid;place-items:center;font-size:var(--head);font-weight:600}
+.brand{font-size:var(--body)}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:minmax(260px,24%) 1fr;gap:var(--gap);padding:var(--gap)}
+aside{position:sticky;top:60px;align-self:start;display:flex;flex-direction:column;gap:var(--gap)}
+.id{padding:34px 24px 26px;text-align:left}
+.id h2{font-size:var(--body);font-weight:300;margin-bottom:12px;padding-bottom:12px;border-bottom:3px solid #3a3b3f;display:inline-block;min-width:80%}
+.id p{font-size:var(--body);line-height:1.6}
+.side{display:flex;align-items:center;gap:16px;background:var(--card);padding:14px;border-radius:2px;min-height:78px;transition:background .2s}
+.side:hover,.side.on{background:var(--card2)}
+.side img{width:56px;height:56px;flex:none}
+.side strong{font-size:var(--body);font-weight:300;flex:none;padding:0 6px}
+.side span{font-size:var(--body);color:var(--mute);line-height:1.3}
+main{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.card{background:var(--card);padding:34px 40px}
+.card h2{margin-bottom:16px;color:#fff}
+.card p+p{margin-top:16px}
+.card p,.card li{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.media{position:relative;overflow:hidden;background:#000}
+.media video,.media img{width:100%;height:100%;object-fit:cover}
+.media video{pointer-events:none}
+
+/* palette */
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.sw{padding:22px 26px;min-height:128px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sw h3{font-size:var(--head)}
+.sw ul{list-style:none;align-self:flex-end;text-align:left}
+.sw li{font-size:12px;line-height:1.35;color:inherit!important;opacity:.9}
+.sw.r{align-items:flex-start}
+.sw.r ul{margin-left:auto;text-align:right}
+
+/* media grids */
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:stretch}
+.mix .col{display:flex;flex-direction:column;gap:var(--gap)}
+.mix .col .media{flex:1}
+.mix .tall{height:100%}
+.info li{list-style:none;font-size:var(--body);padding:6px 0}
+.info p{font-size:var(--body)}
+.info a.ln{color:#4a86d8;font-size:var(--body)}
+.sm p{font-size:var(--body)}
+
+/* full-size viewer */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw;overflow:auto;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain}
+.lb button{position:fixed;top:16px;right:20px;background:var(--sky);color:#111;border:0;padding:10px 22px;font-size:var(--body);cursor:pointer}
+.lb .nv{top:50%;transform:translateY(-50%);padding:14px 18px}
+.lb .pv{left:16px;right:auto}.lb .nx{right:16px}
+
+/* OFI layout */
+.sol{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--gap)}
+.sol{align-items:stretch}
+.sol .stack{display:grid;grid-template-rows:1fr 1fr;gap:var(--gap);min-height:0;height:100%}
+.sol .stack .media{position:relative;min-height:0;height:100%;width:100%;background:transparent}
+.sol .stack .media video,.sol .stack .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row2{display:grid;gap:var(--gap)}
+.row2.a{grid-template-columns:1.25fr 1fr}
+.row2.b{grid-template-columns:1.95fr 1fr}
+.row2.b .tall{aspect-ratio:1100/1600}
+.row2 .media{height:100%}
+.pages{background:#142724;padding:var(--gap);display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap)}
+.pages img{width:100%;aspect-ratio:16/9;object-fit:cover;cursor:pointer;transition:filter .25s ease}
+.pages:has(img:hover) img:not(:hover){filter:grayscale(1)}
+@media (max-width:900px){.sol,.row2.a,.row2.b{grid-template-columns:1fr}.row2.b .tall{aspect-ratio:11/16;max-width:100%}.pages{grid-template-columns:repeat(3,1fr)}.sol .stack{grid-template-rows:auto;height:auto}.sol .stack .media{aspect-ratio:16/9;height:auto}}
+
+/* img 2: parallax on scroll (image oversized so it can drift without showing edges) */
+.px2{aspect-ratio:2576/1306}
+.px2 img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+
+/* About page */
+[hidden]{display:none!important}
+.hero{border-radius:18px}
+.hero img{border-radius:18px}
+.bio p{color:#c9ccd1}
+.split{display:grid;grid-template-columns:2.4fr 1fr;gap:var(--gap)}
+.accent-o{color:#F78A2A!important}
+.accent-r{color:#F2645C!important}
+.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:2px 0 18px}
+.tb{background:none;border:0;padding:0;color:var(--mute);font-size:var(--body);font-family:inherit;font-weight:300;cursor:pointer;line-height:1.4}
+.tb+.tb{border-left:1px solid #55565b;margin-left:14px;padding-left:14px}
+.tb:hover{background:none;color:#fff}
+.tb[aria-selected="true"]{color:#fff}
+.panel p{color:#e6e8eb}
+.panel .sv{margin-top:26px}
+.panel .sv h3{margin-bottom:6px}
+.panel .sv p{color:var(--mute);font-size:var(--body)}
+.panel .soon{color:var(--mute)}
+.panel p+p{margin-top:16px}
+.tools{display:grid;grid-template-columns:repeat(3,48px);gap:12px;margin:22px auto 0;justify-content:center}
+.tools span{border:1px solid #F78A2A;color:#F78A2A;height:48px;display:grid;place-items:center;font-size:var(--body)}
+.hw p{font-size:var(--body);color:var(--mute)}
+.rcol{display:grid;grid-template-rows:auto auto;gap:var(--gap)}
+.rcol .card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.rcol a.dl{color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:12px}
+.rcol a.dl:hover{color:#fff}
+.rcol .ct p{margin:0}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+
+/* clients */
+.clients{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 54px;padding:64px 5vw;color:#e8e8e8}
+.clients span{font-size:var(--body);font-weight:600;letter-spacing:.02em;opacity:.9;white-space:nowrap}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:56px 8vw 120px}
+.contact h2{font-size:clamp(44px,6vw,84px);font-weight:600;line-height:.95;letter-spacing:-.045em;color:var(--sky);margin-bottom:26px}
+.contact .sub{font-size:28px;margin-bottom:22px;color:#e9eef4}
+.contact a{display:block;font-size:var(--body);margin-top:6px}
+form{display:flex;flex-direction:column;gap:18px;max-width:560px}
+label{display:block;color:#fff}
+label small{font-size:12px;color:var(--mute);display:block;line-height:1.3;margin-top:4px}
+label em{font-size:12px;font-style:normal;color:var(--mute);margin-left:4px}
+input,select{width:100%;margin-top:6px;background:transparent;color:#fff;border:0;border-bottom:2px solid #8a8b90;padding:8px 2px;font-family:inherit;font-weight:300;border-radius:0}
+select{border:1px solid #cfd2d6;padding:12px 12px;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+select option{background:#111}
+button{align-self:flex-start;background:transparent;color:#fff;border:1px solid #cfd2d6;padding:12px 38px;font-family:inherit;font-weight:300;cursor:pointer}
+button:hover{background:#fff;color:#000}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:static}
+  .nav nav a:not(.on){display:none}.nav nav a.on{display:none}
+  .two,.mix,.pal,.contact{grid-template-columns:1fr}
+  .card{padding:26px 22px}
+}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+
+@media (min-width:901px){
+aside{max-height:calc(100vh - 76px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;
+-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 110px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 110px),transparent 100%)}
+aside::-webkit-scrollbar{display:none}
+aside.end{-webkit-mask-image:none;mask-image:none}
+}
+
+/* clients marquee */
+.clients{display:block!important;padding:64px 0!important;overflow:hidden}
+.mq{display:flex;width:max-content;animation:mqs 60s linear infinite}
+.mqt{display:flex;align-items:center;gap:72px;padding-right:72px;flex:none}
+.mqt img{display:block;flex:none;opacity:.92}
+@keyframes mqs{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.mqt[aria-hidden]{display:none}.mqt{flex-wrap:wrap;justify-content:center;gap:28px 54px;padding:0 5vw}}
+/* header tweaks */
+.id h2{border-bottom-width:1px!important}
+.id{padding-left:max(24px,calc(5vw - var(--gap)))!important}
+.hero,.hero img{border-radius:0!important}
+.nav .brand{font-size:var(--body)}
+.mail{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.mail:hover,.mail:focus-visible{border-bottom-color:currentColor}
+#f .msg{font-size:var(--body);color:var(--sky);min-height:1.4em}
+#f button[disabled]{opacity:.6;cursor:default}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+</div></div>
+
+<header class="nav">
+  <a class="brand" href="index.html">Bevin van Rooyen</a>
+  <nav>
+    <a href="index.html">Work</a><a class="on" href="about.html">About</a><a href="about.html#offerings">Services</a><a href="#clients">Clients</a><a href="about.html#resume">Resume</a>
+    <div class="soc"><a href="https://www.linkedin.com/in/bevin-van-rooyen-92528b84/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></div>
+  </nav>
+</header>
+
+<div class="wrap" id="top">
+  <aside id="about">
+    <div class="card id">
+      <h2>Portfolio 2026</h2>
+      <p><a class="mail" href="mailto:Bevin.vanrooyen@gmail.com">Bevin.vanrooyen@gmail.com</a></p>
+      <p>+27 73 919 2062</p>
+    </div>
+    <a class="side on" href="about.html" aria-current="page"><strong>About</strong><span>Bringing ideas to life through design, creativity and storytelling.</span></a>
+    <a class="side" href="toyota.html"><img src="assets/BUTTONS-11.svg" alt="Toyota"><span>Driving innovation through a fresh take on automotive brochure design.</span></a>
+    <a class="side" href="ofi.html"><img src="assets/BUTTONS-12.svg" alt="ofi"><span>Reimagining a brand through fresh identity, character and strategy.</span></a>
+    <a class="side" href="otter.html"><img src="assets/BUTTONS-13.svg" alt="Project"><span>Creating a fresh visual identity through strategic design.</span></a>
+    <a class="side" href="ntt.html"><img src="assets/BUTTON-ntt.svg" alt="NTT DATA"><span>Energising teams and campaigns through motion and social content.</span></a>
+    <a class="side" href="aem.html"><img src="assets/BUTTON-aem.svg" alt="AEM"><span>Bringing words to life through bold kinetic typography.</span></a>
+    <a class="side" href="netts.html"><img src="assets/BUTTON-netts.svg" alt="NETTS"><span>Explaining network protection clearly through motion design.</span></a>
+    <a class="side" href="imoya.html"><img src="assets/BUTTON-imoya.svg" alt="Imoya Abunthu"><span>Rebranding the spirit of the people with African roots and a neutral palette.</span></a>
+    <a class="side" href="masav.html"><img src="assets/BUTTON-masav.svg" alt="MASAV SA"><span>Bringing three brands to life through identity, print, social and motion.</span></a>
+  </aside>
+
+  <main id="about-main">
+    <div class="media hero"><img src="assets/about_photo.jpg" width="1997" height="1068" alt="Bevin sitting on a chair in a green field, with the words “about me” across the scene"></div>
+
+    <section class="card bio">
+      <p>I’m a multimedia designer with 15+ years of experience across branding, graphic design, editorial, digital design and motion.</p>
+      <p>I combine conceptual thinking with a strong understanding of visual communication. I’m involved in the bigger picture, understanding the challenge, finding the right visual language and approach, and helping shape the creative direction. I value working closely with people and ensuring the work remains effective within real-world budgets and timelines.</p>
+      <p>Beyond client work, I enjoy sharing what I’ve learned with people who want to become more confident using technology and creative tools. I believe that practical knowledge should be accessible and shared freely.</p>
+    </section>
+
+    <div class="split">
+      <section class="card" id="offerings"><h2 class="accent-o">Offerings</h2><div data-tabs><div class="tabs" role="tablist" aria-label="Offerings"><button type="button" class="tb" role="tab" aria-selected="true" tabindex="0">Strategy</button><button type="button" class="tb" role="tab" aria-selected="false" tabindex="-1">Corporate Identity</button><button type="button" class="tb" role="tab" aria-selected="false" tabindex="-1">Digital</button><button type="button" class="tb" role="tab" aria-selected="false" tabindex="-1">Print &amp; Editorial</button><button type="button" class="tb" role="tab" aria-selected="false" tabindex="-1">Motion</button></div><div class="panel" role="tabpanel"><p>I work collaboratively with clients to uncover insights, align ideas and define a clear strategic direction. By bringing different perspectives together, I help shape a shared vision that connects business goals with audience needs, laying a strong foundation for the brand to grow.</p><div class="sv"><h3 class="accent-o">Services</h3><p>Research, Audience definition, Brand architecture, Brand strategy, Brand positioning</p></div></div><div class="panel" role="tabpanel" hidden><p>I work with clients to develop distinctive brand identities that express who they are and what they stand for. From the way a brand looks to the way it speaks, I bring visual and verbal elements together to create a cohesive identity that feels authentic and connects with its audience.</p></div><div class="panel" role="tabpanel" hidden><p>I collaborate with clients to translate their brand into meaningful digital experiences. From websites to digital products, I focus on creating intuitive, engaging experiences that bring content to life and work seamlessly across different devices.</p></div><div class="panel" role="tabpanel" hidden><p>From publications to promotional materials, I shape ideas into compelling visual stories through considered typography, imagery and layout. Every piece balances form and function, bringing content to life while ensuring the message remains clear and engaging.</p></div><div class="panel" role="tabpanel" hidden><p>I bring ideas to life through video editing and motion design, combining pacing, imagery and simple animation to create engaging visual content. From brand reels to event visuals and social media content, I craft moving images that capture attention and give brands a dynamic presence across digital platforms.</p></div></div></section>
+      <section class="card hw"><h2 class="accent-o">Hardware and Software</h2>
+        <p>Fully equipped with my own Mac workstation and proficient in Adobe Creative Cloud: Illustrator, InDesign, After Effects and Premiere Pro</p>
+        <div class="tools" aria-label="Tools"><span>ps</span><span>ai</span><span>id</span><span>ae</span><span>pr</span><span>mac</span></div>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="card"><h2 class="accent-r">What I do, and how I streamline processes</h2><h3 class="accent-o" style="margin-bottom:14px">Campaign process</h3><div data-tabs><div class="tabs" role="tablist" aria-label="Campaign process"><button type="button" class="tb" role="tab" aria-selected="true" tabindex="0">Brief</button><button type="button" class="tb" role="tab" aria-selected="false" tabindex="-1">Research</button><button type="button" class="tb" role="tab" aria-selected="false" tabindex="-1">Concepts</button><button type="button" class="tb" role="tab" aria-selected="false" tabindex="-1">Production</button></div><div class="panel" role="tabpanel"><p>I insist on having clear, documented briefs rather than relying on verbal or fragmented instructions. Once the brief is established, I take full responsibility and ownership of its execution.</p></div><div class="panel" role="tabpanel" hidden><p>When working with a new or unestablished brand, I explore creative possibilities freely.</p><p>With an established brand, I focus on refreshing the execution, not reinventing the identity. I bring fresh thinking through layout, messaging and imagery while maintaining brand recognition and consistency. An established brand identity is not a cage, it is a guideline that provides direction while leaving room for creative interpretation.</p></div><div class="panel" role="tabpanel" hidden><p>Develop initial concepts and creative versions, present them for review and approval, then refine and finalise the selected direction for delivery.</p></div><div class="panel" role="tabpanel" hidden><p>Complete final artwork preparation and production checks, ensuring all assets meet the required specifications. Verify image resolution, convert typography to outlines where required, and apply the correct colour profiles (CMYK for print, RGB for digital).</p></div></div></section>
+      <div class="rcol">
+        <section class="card" id="resume"><a class="dl" href="assets/downloads/Bevin-van-Rooyen-Resume-2026.pdf" target="_blank" rel="noopener" download="Bevin-van-Rooyen-Resume-2026.pdf"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#F78A2A" stroke-width="1.6" aria-hidden="true"><path d="M6 24v14h32V24M22 6v22M14 21l8 8 8-8"/></svg><span>Download Resume</span></a></section>
+        <section class="card ct"><p><a class="mail" href="mailto:Bevin.vanrooyen@gmail.com">Bevin.vanrooyen@gmail.com</a></p><p>+27 73 919 2062</p></section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="clients" id="clients" aria-label="Clients"><div class="mq"><div class="mqt"><img src="assets/logos/logo_01.svg" alt="" width="88" height="31" style="width:88px;height:31px;max-width:none"><img src="assets/logos/logo_02.svg" alt="" width="76" height="15" style="width:76px;height:15px;max-width:none"><img src="assets/logos/logo_03.svg" alt="" width="95" height="19" style="width:95px;height:19px;max-width:none"><img src="assets/logos/logo_04.svg" alt="" width="30" height="28" style="width:30px;height:28px;max-width:none"><img src="assets/logos/logo_05.svg" alt="" width="79" height="13" style="width:79px;height:13px;max-width:none"><img src="assets/logos/logo_06.svg" alt="" width="67" height="32" style="width:67px;height:32px;max-width:none"><img src="assets/logos/logo_07.svg" alt="" width="110" height="31" style="width:110px;height:31px;max-width:none"><img src="assets/logos/logo_08.svg" alt="" width="108" height="24" style="width:108px;height:24px;max-width:none"><img src="assets/logos/logo_09.svg" alt="" width="70" height="26" style="width:70px;height:26px;max-width:none"><img src="assets/logos/logo_10.svg" alt="" width="90" height="20" style="width:90px;height:20px;max-width:none"><img src="assets/logos/logo_11.svg" alt="" width="127" height="21" style="width:127px;height:21px;max-width:none"><img src="assets/logos/logo_12.svg" alt="" width="105" height="27" style="width:105px;height:27px;max-width:none"><img src="assets/logos/logo_13.svg" alt="" width="103" height="25" style="width:103px;height:25px;max-width:none"><img src="assets/logos/logo_14.svg" alt="" width="136" height="35" style="width:136px;height:35px;max-width:none"></div><div class="mqt" aria-hidden="true"><img src="assets/logos/logo_01.svg" alt="" width="88" height="31" style="width:88px;height:31px;max-width:none"><img src="assets/logos/logo_02.svg" alt="" width="76" height="15" style="width:76px;height:15px;max-width:none"><img src="assets/logos/logo_03.svg" alt="" width="95" height="19" style="width:95px;height:19px;max-width:none"><img src="assets/logos/logo_04.svg" alt="" width="30" height="28" style="width:30px;height:28px;max-width:none"><img src="assets/logos/logo_05.svg" alt="" width="79" height="13" style="width:79px;height:13px;max-width:none"><img src="assets/logos/logo_06.svg" alt="" width="67" height="32" style="width:67px;height:32px;max-width:none"><img src="assets/logos/logo_07.svg" alt="" width="110" height="31" style="width:110px;height:31px;max-width:none"><img src="assets/logos/logo_08.svg" alt="" width="108" height="24" style="width:108px;height:24px;max-width:none"><img src="assets/logos/logo_09.svg" alt="" width="70" height="26" style="width:70px;height:26px;max-width:none"><img src="assets/logos/logo_10.svg" alt="" width="90" height="20" style="width:90px;height:20px;max-width:none"><img src="assets/logos/logo_11.svg" alt="" width="127" height="21" style="width:127px;height:21px;max-width:none"><img src="assets/logos/logo_12.svg" alt="" width="105" height="27" style="width:105px;height:27px;max-width:none"><img src="assets/logos/logo_13.svg" alt="" width="103" height="25" style="width:103px;height:25px;max-width:none"><img src="assets/logos/logo_14.svg" alt="" width="136" height="35" style="width:136px;height:35px;max-width:none"></div></div></section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>got an idea or project in mind?</h2>
+    <p class="sub">Drop me a message</p>
+    <a class="mail" href="mailto:Bevin.vanrooyen@gmail.com">Bevin.vanrooyen@gmail.com</a>
+    <a href="tel:+27739192062">+27 73 919 2062</a>
+  </div>
+  <form id="f">
+    <label>Your Name <em>(required)</em><input name="name" required autocomplete="name"></label>
+    <label>Email <em>(required)</em><input name="email" type="email" required autocomplete="email"></label>
+    <label>Project Subject<small>please tell me as much as you can about the project, feel free to add links to your website and social media!</small>
+      <select name="subject"><option value="">Select an option</option><option>Brand identity</option><option>Brochure / print design</option><option>Motion graphics</option><option>Illustration</option><option>Other</option></select></label>
+    <label>Your budget <em>(required)</em><small>please keep in mind that brand identity projects begin at minimum of $3k</small>
+      <select name="budget" required><option value="">Select an option</option><option>$3k – $5k</option><option>$5k – $10k</option><option>$10k+</option></select></label>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<script>
+// Videos: silent, no controls, looping forever; restart if the browser ever pauses them
+const vids=[...document.querySelectorAll('video')];
+vids.forEach(v=>{v.muted=true;v.controls=false;v.loop=true;
+  v.addEventListener('ended',()=>{v.currentTime=0;v.play()});
+  v.addEventListener('pause',()=>{if(!document.hidden)v.play().catch(()=>{})});
+  v.addEventListener('contextmenu',e=>e.preventDefault());});
+const kick=()=>vids.forEach(v=>v.play().catch(()=>{}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+window.addEventListener('load',kick);
+// Img 2 parallax: the image drifts slower than the page as you scroll past
+(function(){const box=document.getElementById('px2');if(!box)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const img=box.querySelector('img');let t=false;
+  function upd(){t=false;const r=box.getBoundingClientRect(),vh=innerHeight;
+    const p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);
+    const max=box.clientHeight*0.1;
+    img.style.setProperty('--py',(Math.max(-1,Math.min(1,p))*-max)+'px');}
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd);img.addEventListener('load',upd);upd();})();
+// Form: sends the enquiry straight to Bevin's inbox with the subject "new potential client"
+(function(){const f=document.getElementById('f');if(!f)return;
+const to='Bevin.vanrooyen@gmail.com',SUBJ='new potential client';
+let msg=f.querySelector('.msg');if(!msg){msg=document.createElement('p');msg.className='msg';msg.setAttribute('role','status');f.appendChild(msg)}
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const d=new FormData(f),btn=f.querySelector('button[type=submit]');
+  if(d.get('_honey'))return;
+  const body={name:d.get('name'),email:d.get('email'),project_subject:d.get('subject')||'Not specified',budget:d.get('budget'),_subject:SUBJ,_template:'table',_captcha:'false'};
+  btn.disabled=true;msg.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw new Error('send failed');
+    f.reset();msg.textContent='Thank you, your message has been sent. I will be in touch soon.';
+  }catch(err){
+    msg.textContent='Opening your email app so you can send it directly…';
+    location.href='mailto:'+to+'?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(`Name: ${body.name}
+Email: ${body.email}
+Project: ${body.project_subject}
+Budget: ${body.budget}`);
+  }finally{btn.disabled=false}
+});})();
+</script>
+<script>
+document.querySelectorAll('[data-tabs]').forEach(g=>{
+  const b=[...g.querySelectorAll('[role=tab]')],p=[...g.querySelectorAll('[role=tabpanel]')];
+  function sel(i,f){b.forEach((x,n)=>{x.setAttribute('aria-selected',n===i);x.tabIndex=n===i?0:-1});p.forEach((x,n)=>x.hidden=n!==i);if(f)b[i].focus()}
+  b.forEach((x,i)=>{x.addEventListener('click',()=>sel(i));x.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight')sel((i+1)%b.length,1);if(e.key==='ArrowLeft')sel((i-1+b.length)%b.length,1)})});
+});
+</script>
+<script>
+(function(){const a=document.querySelector('aside');if(!a)return;
+function chk(){a.classList.toggle('end',a.scrollHeight-a.scrollTop-a.clientHeight<4)}
+a.addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
+const on=a.querySelector('.side.on');if(on&&a.scrollHeight>a.clientHeight){const r=on.getBoundingClientRect(),ar=a.getBoundingClientRect();if(r.bottom>ar.bottom-110)a.scrollTop=on.offsetTop-80;chk()}
+})();
+</script>
+</body>
+</html>

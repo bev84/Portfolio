@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bevin van Rooyen – Otter Estates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--card:#131315;--card2:#18181b;--text:#f2f4f7;--mute:#8d9097;--sky:#d0e2f3;--red:#eb0a1e;--gap:8px;--body:14px;--head:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:300 var(--body)/1.45 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:auto}
+h1,h2,h3{font-size:var(--head);font-weight:400;letter-spacing:0}
+p,li,dd,dt,label,input,select,button,span{font-size:var(--body)}
+
+/* ticker */
+.ticker{background:#000;overflow:hidden;white-space:nowrap;border-bottom:1px solid #1b1b1d}
+.ticker div{display:inline-flex;gap:28px;padding:7px 0;animation:tick 40s linear infinite}
+.ticker span{font-size:var(--body);font-weight:600;color:#fff}
+.ticker span::after{content:"▼";font-size:8px;margin-left:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--sky);color:#111;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{font-size:var(--body)}
+.nav nav a.on{border-bottom:1px solid #111}
+.soc{display:flex;gap:8px;margin-left:10px}
+.soc a{width:30px;height:30px;border-radius:50%;background:#1a1a1a;color:#fff;display:grid;place-items:center;font-size:var(--head);font-weight:600}
+.brand{font-size:var(--body)}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:minmax(260px,24%) 1fr;gap:var(--gap);padding:var(--gap)}
+aside{position:sticky;top:60px;align-self:start;display:flex;flex-direction:column;gap:var(--gap)}
+.id{padding:34px 24px 26px;text-align:left}
+.id h2{font-size:var(--body);font-weight:300;margin-bottom:12px;padding-bottom:12px;border-bottom:3px solid #3a3b3f;display:inline-block;min-width:80%}
+.id p{font-size:var(--body);line-height:1.6}
+.side{display:flex;align-items:center;gap:16px;background:var(--card);padding:14px;border-radius:2px;min-height:78px;transition:background .2s}
+.side:hover,.side.on{background:var(--card2)}
+.side img{width:56px;height:56px;flex:none}
+.side strong{font-size:var(--body);font-weight:300;flex:none;padding:0 6px}
+.side span{font-size:var(--body);color:var(--mute);line-height:1.3}
+main{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.card{background:var(--card);padding:34px 40px}
+.card h2{margin-bottom:16px;color:#fff}
+.card p+p{margin-top:16px}
+.mute{color:var(--mute)}
+.card p,.card li{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.media{position:relative;overflow:hidden;background:#000}
+.media video,.media img{width:100%;height:100%;object-fit:cover}
+.media video{pointer-events:none}
+
+/* palette */
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.sw{padding:22px 26px;min-height:128px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sw h3{font-size:var(--head)}
+.sw ul{list-style:none;align-self:flex-end;text-align:left}
+.sw li{font-size:12px;line-height:1.35;color:inherit!important;opacity:.9}
+.sw.r{align-items:flex-start}
+.sw.r ul{margin-left:auto;text-align:right}
+
+/* media grids */
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:stretch}
+.mix .col{display:flex;flex-direction:column;gap:var(--gap)}
+.mix .col .media{flex:1}
+.mix .tall{height:100%}
+.info li{list-style:none;font-size:var(--body);padding:6px 0}
+.info p{font-size:var(--body)}
+.info a.ln{color:#4a86d8;font-size:var(--body)}
+.sm p{font-size:var(--body)}
+
+/* full-size viewer */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw;overflow:auto;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain}
+.lb button{position:fixed;top:16px;right:20px;background:var(--sky);color:#111;border:0;padding:10px 22px;font-size:var(--body);cursor:pointer}
+.lb .nv{top:50%;transform:translateY(-50%);padding:14px 18px}
+.lb .pv{left:16px;right:auto}.lb .nx{right:16px}
+
+/* OFI layout */
+.sol{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--gap)}
+.sol{align-items:stretch}
+.sol .stack{display:grid;grid-template-rows:1fr 1fr;gap:var(--gap);min-height:0;height:100%}
+.sol .stack .media{position:relative;min-height:0;height:100%;width:100%;background:transparent}
+.sol .stack .media video,.sol .stack .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row2{display:grid;gap:var(--gap)}
+.row2.a{grid-template-columns:1.25fr 1fr}
+.row2.b{grid-template-columns:1.95fr 1fr}
+.row2.b .tall{aspect-ratio:1100/1600}
+.row2 .media{height:100%}
+.pages{background:#142724;padding:var(--gap);display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap)}
+.pages img{width:100%;aspect-ratio:16/9;object-fit:cover;cursor:pointer;transition:filter .25s ease}
+.pages:has(img:hover) img:not(:hover){filter:grayscale(1)}
+@media (max-width:900px){.sol,.row2.a,.row2.b{grid-template-columns:1fr}.row2.b .tall{aspect-ratio:11/16;max-width:100%}.pages{grid-template-columns:repeat(3,1fr)}.sol .stack{grid-template-rows:auto;height:auto}.sol .stack .media{aspect-ratio:16/9;height:auto}}
+
+/* img 2: parallax on scroll (image oversized so it can drift without showing edges) */
+.px2{aspect-ratio:2576/1306}
+.px2 img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+
+/* Otter page */
+[hidden]{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.grid2 .media{height:100%}
+.grid2.sq .media{aspect-ratio:1/1}
+.logo-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.logo-row .art{background:var(--card);display:grid;place-items:center;padding:clamp(20px,4vw,56px)}
+.logo-row .art img{width:min(100%,460px);height:auto}
+.logo-row .card h2{margin-bottom:16px;color:#fff}
+.dark{background:var(--card);display:grid;place-items:center;padding:clamp(20px,4vw,56px)}
+.dark img{width:min(100%,1000px);height:auto}
+.white{background:#fff;display:grid;place-items:center;padding:clamp(24px,5vw,72px)}
+.white img{width:min(100%,560px);height:auto}
+.duo{display:grid;grid-template-columns:242fr 322fr;gap:var(--gap)}
+.duo img{width:100%;height:auto}
+.tsv{width:100%;height:auto;display:block}
+.pal3{display:grid;grid-template-columns:35% 1fr;gap:var(--gap)}
+.pal3 .stk{display:grid;grid-template-rows:repeat(3,1fr);gap:var(--gap)}
+.pal3 .sw{min-height:96px}
+.icons{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:#31363b;border:1px solid #31363b}
+.ic{position:relative;aspect-ratio:1.05/1;background:#202427;display:grid;place-items:center;transition:background .2s ease;outline:none}
+.ic i{position:absolute;top:10px;left:12px;font-style:normal;font-size:12px;color:#7b8289;transition:color .2s ease}
+.ic img{width:62%;max-width:120px;height:auto;transition:filter .2s ease}
+.ic:hover,.ic:focus-visible{background:#dcdedf}
+.ic:hover i,.ic:focus-visible i{color:#3a3f44}
+.ic:hover img,.ic:focus-visible img{filter:invert(1)}
+.car{position:relative;aspect-ratio:2576/1380;background:#14171a;overflow:hidden;touch-action:pan-y}
+.car .sl{position:absolute;inset:0;opacity:0;transition:none;display:grid;place-items:center;color:var(--mute)}
+.car .sl.on{opacity:1}
+.car .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:72px;border:0;border-radius:10px;background:rgba(10,12,14,.72);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.cb:hover{background:rgba(10,12,14,.92);color:#fff}
+.cb.pv{left:12px}.cb.nx{right:12px}
+@media (max-width:900px){
+  .grid2,.logo-row,.pal3{grid-template-columns:1fr}
+  .icons{grid-template-columns:repeat(4,1fr)}
+  .duo{grid-template-columns:1fr}
+}
+
+/* fade in from black as sections scroll into view */
+.fx-on .fx{opacity:0;transition:opacity .7s ease-out}
+.fx-on .fx.in{opacity:1}
+@media (prefers-reduced-motion:reduce){.fx-on .fx{opacity:1;transition:none}}
+
+/* parallax + type card */
+.tcard{background:#171717;padding:clamp(18px,4vw,56px);display:grid;place-items:center}
+.tcard .tsv{width:100%;max-width:1000px;height:auto;display:block;overflow:visible}
+.pxb{position:relative;overflow:hidden}
+.pxb>img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.pal3 .pxb{aspect-ratio:1472/1840}
+.pxl{overflow:hidden;padding:clamp(48px,8vw,110px)!important}
+.pxl img{transform:translate3d(0,var(--py,0px),0);will-change:transform}
+
+.dlk{display:inline-flex;align-items:center;gap:8px;color:var(--sky);border-bottom:1px solid var(--sky);padding-bottom:1px;transition:color .2s,border-color .2s}
+.dlk svg{flex:none}
+.dlk:hover,.dlk:focus-visible{color:#fff;border-color:#fff}
+/* clients */
+.clients{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px 54px;padding:64px 5vw;color:#e8e8e8}
+.clients span{font-size:var(--body);font-weight:600;letter-spacing:.02em;opacity:.9;white-space:nowrap}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:56px 8vw 120px}
+.contact h2{font-size:clamp(44px,6vw,84px);font-weight:600;line-height:.95;letter-spacing:-.045em;color:var(--sky);margin-bottom:26px}
+.contact .sub{font-size:28px;margin-bottom:22px;color:#e9eef4}
+.contact a{display:block;font-size:var(--body);margin-top:6px}
+form{display:flex;flex-direction:column;gap:18px;max-width:560px}
+label{display:block;color:#fff}
+label small{font-size:12px;color:var(--mute);display:block;line-height:1.3;margin-top:4px}
+label em{font-size:12px;font-style:normal;color:var(--mute);margin-left:4px}
+input,select{width:100%;margin-top:6px;background:transparent;color:#fff;border:0;border-bottom:2px solid #8a8b90;padding:8px 2px;font-family:inherit;font-weight:300;border-radius:0}
+select{border:1px solid #cfd2d6;padding:12px 12px;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+select option{background:#111}
+button{align-self:flex-start;background:transparent;color:#fff;border:1px solid #cfd2d6;padding:12px 38px;font-family:inherit;font-weight:300;cursor:pointer}
+button:hover{background:#fff;color:#000}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:static}
+  .nav nav a:not(.on){display:none}.nav nav a.on{display:none}
+  .two,.mix,.pal,.contact{grid-template-columns:1fr}
+  .card{padding:26px 22px}
+}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+
+@media (min-width:901px){
+aside{max-height:calc(100vh - 76px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;
+-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 110px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 110px),transparent 100%)}
+aside::-webkit-scrollbar{display:none}
+aside.end{-webkit-mask-image:none;mask-image:none}
+}
+
+/* clients marquee */
+.clients{display:block!important;padding:64px 0!important;overflow:hidden}
+.mq{display:flex;width:max-content;animation:mqs 60s linear infinite}
+.mqt{display:flex;align-items:center;gap:72px;padding-right:72px;flex:none}
+.mqt img{display:block;flex:none;opacity:.92}
+@keyframes mqs{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.mqt[aria-hidden]{display:none}.mqt{flex-wrap:wrap;justify-content:center;gap:28px 54px;padding:0 5vw}}
+/* header tweaks */
+.id h2{border-bottom-width:1px!important}
+.id{padding-left:max(24px,calc(5vw - var(--gap)))!important}
+.hero,.hero img{border-radius:0!important}
+.nav .brand{font-size:var(--body)}
+.mail{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.mail:hover,.mail:focus-visible{border-bottom-color:currentColor}
+#f .msg{font-size:var(--body);color:var(--sky);min-height:1.4em}
+#f button[disabled]{opacity:.6;cursor:default}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+<span>Brand Strategy</span><span>Brand Identity</span><span>Design</span><span>Packaging</span><span>Illustration</span><span>Marketing &amp; Advertising</span>
+</div></div>
+
+<header class="nav">
+  <a class="brand" href="index.html">Bevin van Rooyen</a>
+  <nav>
+    <a href="index.html">Work</a><a href="about.html">About</a><a href="about.html#offerings">Services</a><a href="#clients">Clients</a><a href="about.html#resume">Resume</a>
+    <div class="soc"><a href="https://www.linkedin.com/in/bevin-van-rooyen-92528b84/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></div>
+  </nav>
+</header>
+
+<div class="wrap" id="top">
+  <aside id="about">
+    <div class="card id">
+      <h2>Portfolio 2026</h2>
+      <p><a class="mail" href="mailto:Bevin.vanrooyen@gmail.com">Bevin.vanrooyen@gmail.com</a></p>
+      <p>+27 73 919 2062</p>
+    </div>
+    <a class="side" href="about.html"><strong>About</strong><span>Bringing ideas to life through design, creativity and storytelling.</span></a>
+    <a class="side" href="toyota.html"><img src="assets/BUTTONS-11.svg" alt="Toyota"><span>Driving innovation through a fresh take on automotive brochure design.</span></a>
+    <a class="side" href="ofi.html"><img src="assets/BUTTONS-12.svg" alt="ofi"><span>Reimagining a brand through fresh identity, character and strategy.</span></a>
+    <a class="side on" href="otter.html" aria-current="page"><img src="assets/BUTTONS-13.svg" alt="Project"><span>Creating a fresh visual identity through strategic design.</span></a>
+    <a class="side" href="ntt.html"><img src="assets/BUTTON-ntt.svg" alt="NTT DATA"><span>Energising teams and campaigns through motion and social content.</span></a>
+    <a class="side" href="aem.html"><img src="assets/BUTTON-aem.svg" alt="AEM"><span>Bringing words to life through bold kinetic typography.</span></a>
+    <a class="side" href="netts.html"><img src="assets/BUTTON-netts.svg" alt="NETTS"><span>Explaining network protection clearly through motion design.</span></a>
+    <a class="side" href="imoya.html"><img src="assets/BUTTON-imoya.svg" alt="Imoya Abunthu"><span>Rebranding the spirit of the people with African roots and a neutral palette.</span></a>
+    <a class="side" href="masav.html"><img src="assets/BUTTON-masav.svg" alt="MASAV SA"><span>Bringing three brands to life through identity, print, social and motion.</span></a>
+  </aside>
+
+  <main id="work">
+    <div class="media" style="aspect-ratio:16/9"><video data-loop src="assets/otter_vid_1.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+
+    <div class="two">
+      <section class="card">
+        <h2>The Challenge</h2>
+        <p>The challenge was to evolve the company’s visual identity without losing the recognition and familiarity it had already established.</p>
+        <p>The new direction needed to remain true to the company’s core values, communicate its existing strengths and introduce a fresh, modern visual language that would resonate with the market.</p>
+        <p>The balance was to create something recognisably familiar yet clearly reflective of a new direction.</p>
+      </section>
+      <section class="card">
+        <h2>The Solution</h2>
+        <p>I began with a comprehensive brand audit, assessing the existing identity and identifying opportunities to refine and modernise its visual language.</p>
+        <p>Rather than starting from scratch, I focused on strengthening what was already established, retaining recognisable brand elements while improving their application and consistency.</p>
+        <p>This informed a refreshed identity across key brand touchpoints, including the logo, visual language, typography, colour palette and overall brand presentation.</p>
+      </section>
+    </div>
+
+    <div class="media" style="aspect-ratio:1920/900"><video data-loop src="assets/otter_vid_2.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+
+    <div class="grid2 sq">
+      <div class="media"><video data-loop src="assets/otter_vid_3.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+      <div class="media pxb" data-px="0.1"><img src="assets/otter_svg_1.svg" alt="Otter Estates mark with construction guides" loading="lazy"></div>
+    </div>
+
+    <div class="logo-row">
+      <div class="art"><img src="assets/otter_svg_2.svg" alt="Original Otter Estates logo mark with construction guides" loading="lazy"></div>
+      <section class="card">
+        <h2>Logo Mark Original</h2>
+        <p>I have identified several aspects of the mark that may compromise its clarity and legibility across different applications, particularly in print, embroidery and smaller digital formats, such as the website header or favicon.</p>
+        <p>The circular shape that frames and supports the mark lacks consistent curvature, resulting in uneven spacing between its inner and outer edges.</p>
+        <p>The eye also lacks sufficient definition, while some of the finer line details are too small and delicate to reproduce effectively at reduced sizes.</p>
+        <p>Finally, the curves defining the mouth are excessively thin, further contributing to the overall fragility of the line work.</p>
+      </section>
+    </div>
+
+    <div class="logo-row">
+      <div class="art"><img src="assets/otter_svg_3.svg" alt="Remastered Otter Estates logo mark with construction guides" loading="lazy"></div>
+      <section class="card">
+        <h2>Logo Mark remastered</h2>
+        <p>Multi-Format Clarity<br>The mark has been refined for better clarity across print, embroidery and digital formats.</p>
+        <p>The outer circle has been adjusted to ensure consistent curvature and even spacing.</p>
+        <p>The eye has been refined for improved visibility and recognition.</p>
+        <p>Fine line details have been thickened for better visibility at smaller sizes.</p>
+        <p>The mouth curves have been widened to improve definition and consistency.</p>
+        <p>These refinements ensure greater clarity and consistency across all applications while retaining the mark’s distinctive character.</p>
+      </section>
+    </div>
+
+    <div class="dark"><img src="assets/otter_svg_4.svg" alt="Otter Estates mark with favicon and app icon versions" loading="lazy"></div>
+
+    <div class="white pxl" data-px="0.14"><img src="assets/otter_svg_5.svg" alt="Otter Estates logo on white" loading="lazy"></div>
+
+    <div class="duo">
+      <img src="assets/otter_svg_6.svg" alt="Otter Estates logo in slate on charcoal" loading="lazy">
+      <img src="assets/otter_svg_7.svg" alt="Otter Estates logo in white on red" loading="lazy">
+    </div>
+
+    <section class="card">
+      <h2>Typeface</h2>
+      <p>Helvetica Neue was selected as the primary typeface for its clean, modern and timeless character. Its understated design, excellent legibility and balanced proportions create a strong typographic foundation for the brand, allowing the visual identity to remain clear, consistent and versatile across different applications. Gilroy Bold and Medium complement it by introducing a more distinctive, contemporary character. Their geometric construction and confident weight provide additional visual presence and hierarchy, making them particularly effective for headings, subheadings and key messaging.</p>
+      <p>Together, the typefaces create a balanced typographic system that combines Helvetica Neue’s simplicity and clarity with Gilroy’s modern personality.</p>
+    </section>
+
+    <div class="tcard"><svg class="tsv" role="img" aria-label="Typefaces: Helvetica Neue Regular (primary) and Gilroy Bold and Medium (secondary)" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-12 -14 612 198">
+  <defs>
+    <style>
+      .st0, .st1 {
+        font-family: Gilroy-Medium, Gilroy, Montserrat, 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 500;
+      }
+
+      .st0, .st1, .st2, .st3 {
+        fill: #647578;
+      }
+
+      .st0, .st2 {
+        font-size: 16px;
+      }
+
+      .st1 {
+        font-size: 14px;
+      }
+
+      .st4 {
+        fill: none;
+        stroke: #647578;
+        stroke-miterlimit: 10;
+        stroke-width: .57px;
+      }
+
+      .st5 {
+        font-size: 12.56px;
+      }
+
+      .st5, .st6 {
+        fill: #b63330;
+      }
+
+      .st5, .st6, .st2, .st3 {
+        font-family: 'Helvetica Neue', HelveticaNeue, Helvetica, Arial, sans-serif;
+      }
+
+      .st6 {
+        font-size: 23.48px;
+      }
+
+      .st3 {
+        font-size: 13.1px;
+      }
+    </style>
+  </defs>
+  <text class="st6" transform="translate(25.44 39.34)"><tspan x="0" y="0">Primary Type</tspan></text>
+  <text class="st3" transform="translate(328.76 32.33)"><tspan x="0" y="0">ABCDEFGHIJKLMNOPQRSTUVWXYZ</tspan><tspan x="0" y="20">abcdefghijklmnpqrsutvwxyz</tspan><tspan x="0" y="40">0123456789</tspan></text>
+  <text class="st5" transform="translate(25.44 60.08)"><tspan x="0" y="0">Sans-serif font</tspan></text>
+  <text class="st2" transform="translate(218.12 33.37)"><tspan x="0" y="0">Helvetica</tspan><tspan x="0" y="19.2">Neue</tspan><tspan x="0" y="38.4">Regular</tspan></text>
+  <text class="st6" transform="translate(25.44 114.27)"><tspan x="0" y="0">Secondary Type</tspan></text>
+  <text class="st1" transform="translate(328.76 104.7)"><tspan x="0" y="0">ABCDEFGHIJKLMNOPQRSTUVWXYZ</tspan><tspan x="0" y="20">abcdefghijklmnpqrsutvwxyz</tspan><tspan x="0" y="40">0123456789</tspan></text>
+  <text class="st5" transform="translate(25.44 135.01)"><tspan x="0" y="0">Sans-serif font</tspan></text>
+  <text class="st0" transform="translate(218.12 105.29)"><tspan x="0" y="0">Gilroy</tspan><tspan x="0" y="19.2">Bold</tspan><tspan x="0" y="38.4">Medium</tspan></text>
+  <line class="st4" x1="308.21" y1="18.32" x2="308.21" y2="153.31"/>
+</svg></div>
+
+    <div class="media" style="aspect-ratio:1920/1000"><video data-loop src="assets/otter_vid_6.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+
+    <div class="pal3">
+      <div class="media pxb" data-px="0.1"><img src="assets/otter_img_5.jpg" alt="Hands holding a phone showing the Otter Estates app screen" loading="lazy"></div>
+      <div class="stk">
+        <div class="sw" style="background:#B63330;color:#fff"><h3>Otter Red</h3><ul><li>HEX B63330</li><li>RGB 182 51 48</li></ul></div>
+        <div class="sw" style="background:#647578;color:#fff"><h3>Slate</h3><ul><li>HEX 647578</li><li>RGB 100 117 120</li></ul></div>
+        <div class="sw" style="background:#fff;color:#111"><h3>White</h3><ul><li>HEX FFFFFF</li><li>RGB 255 255 255</li></ul></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="media"><img src="assets/otter_img_1.jpg" alt="Embossed Otter mark on a linen-covered box" loading="lazy"></div>
+      <div class="media"><img src="assets/otter_img_2.jpg" alt="Black binder clips embossed with the Otter mark on stacked paper" loading="lazy"></div>
+    </div>
+
+    <div class="media"><img src="assets/otter_img_3.jpg" alt="Otter Estates stationery and brand collateral laid out together" loading="lazy"></div>
+
+    <div class="icons" aria-label="Icon set"><div class="ic" tabindex="0"><i>01</i><img src="assets/otter_icons/icon_01.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>02</i><img src="assets/otter_icons/icon_02.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>03</i><img src="assets/otter_icons/icon_03.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>04</i><img src="assets/otter_icons/icon_04.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>05</i><img src="assets/otter_icons/icon_05.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>06</i><img src="assets/otter_icons/icon_06.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>07</i><img src="assets/otter_icons/icon_07.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>08</i><img src="assets/otter_icons/icon_08.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>09</i><img src="assets/otter_icons/icon_09.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>10</i><img src="assets/otter_icons/icon_10.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>11</i><img src="assets/otter_icons/icon_11.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>12</i><img src="assets/otter_icons/icon_12.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>13</i><img src="assets/otter_icons/icon_13.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>14</i><img src="assets/otter_icons/icon_14.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>15</i><img src="assets/otter_icons/icon_15.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>16</i><img src="assets/otter_icons/icon_16.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>17</i><img src="assets/otter_icons/icon_17.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>18</i><img src="assets/otter_icons/icon_18.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>19</i><img src="assets/otter_icons/icon_19.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>20</i><img src="assets/otter_icons/icon_20.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>21</i><img src="assets/otter_icons/icon_21.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>22</i><img src="assets/otter_icons/icon_22.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>23</i><img src="assets/otter_icons/icon_23.svg" alt="" onerror="this.style.visibility='hidden'"></div><div class="ic" tabindex="0"><i>24</i><img src="assets/otter_icons/icon_24.svg" alt="" onerror="this.style.visibility='hidden'"></div></div>
+
+    <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Otter Estates images">
+      <div class="sl on" role="group" aria-label="Image 1 of 6"><span>Image 1</span><img src="assets/otter_click_1.jpg" alt="Otter Estates brand image 1" onerror="this.style.display='none'"></div><div class="sl" role="group" aria-label="Image 2 of 6"><span>Image 2</span><img src="assets/otter_click_2.jpg" alt="Otter Estates brand image 2" onerror="this.style.display='none'"></div><div class="sl" role="group" aria-label="Image 3 of 6"><span>Image 3</span><img src="assets/otter_click_3.jpg" alt="Otter Estates brand image 3" onerror="this.style.display='none'"></div><div class="sl" role="group" aria-label="Image 4 of 6"><span>Image 4</span><img src="assets/otter_click_4.jpg" alt="Otter Estates brand image 4" onerror="this.style.display='none'"></div><div class="sl" role="group" aria-label="Image 5 of 6"><span>Image 5</span><img src="assets/otter_click_5.jpg" alt="Otter Estates brand image 5" onerror="this.style.display='none'"></div><div class="sl" role="group" aria-label="Image 6 of 6"><span>Image 6</span><img src="assets/otter_click_6.jpg" alt="Otter Estates brand image 6" onerror="this.style.display='none'"></div>
+      <button type="button" class="cb pv" aria-label="Previous image"><svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 3 11l8 9"/></svg></button>
+      <button type="button" class="cb nx" aria-label="Next image"><svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l8 9-8 9"/></svg></button>
+    </div>
+
+    <div class="two">
+      <section class="card info"><h2>Project Information</h2><p>The Otter Estates rebrand involved developing a new visual identity for the property company, creating a refreshed brand presence that better reflects its character and positioning. The project included a complete redesign of the logo, typography, colour palette and supporting visual elements, establishing a consistent identity across its brand applications.</p><p>The process began with visual research and creative development, followed by the exploration and refinement of design concepts. The final identity brought together a new logo, carefully selected typography and a cohesive visual language, providing Otter Estates with a fresh and recognisable brand identity.</p><p>The completed rebrand was prepared for application across the company’s marketing and communication materials, with a consistent visual foundation to carry the brand forward.</p></section>
+      <section class="card info" id="services"><h2>Scope of Work</h2><ul><li>Brand research and visual audit</li><li>Creative direction and concept development</li><li>Logo design and development</li><li>Brand identity design and development</li><li>Colour palette development</li><li>Typography selection and hierarchy</li><li>Development of visual language and brand elements</li><li>Graphic design and art direction</li><li>Brand guidelines and identity standards</li><li>Design of supporting brand assets</li><li>Brand identity applications across digital and print</li><li>Presentation of concepts and design rationale</li><li>Final artwork preparation and delivery</li></ul></section>
+    </div>
+
+    <div class="two">
+      <section class="card sm"><h2 style="font-weight:400">Team</h2><p>Harmony Media</p></section>
+      <section class="card sm"><h2 style="font-weight:400">Download</h2><p><a class="dlk" href="assets/downloads/Otter-Estates-Brand-Refresh-Presentation.pdf" target="_blank" rel="noopener" download="Otter-Estates-Brand-Refresh-Presentation.pdf"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1v8M3.5 5.8 7 9.3l3.5-3.5M1.5 12.5h11"/></svg>Brand Refresh Presentation</a></p></section>
+    </div>
+  </main>
+</div>
+
+<section class="clients" id="clients" aria-label="Clients"><div class="mq"><div class="mqt"><img src="assets/logos/logo_01.svg" alt="" width="88" height="31" style="width:88px;height:31px;max-width:none"><img src="assets/logos/logo_02.svg" alt="" width="76" height="15" style="width:76px;height:15px;max-width:none"><img src="assets/logos/logo_03.svg" alt="" width="95" height="19" style="width:95px;height:19px;max-width:none"><img src="assets/logos/logo_04.svg" alt="" width="30" height="28" style="width:30px;height:28px;max-width:none"><img src="assets/logos/logo_05.svg" alt="" width="79" height="13" style="width:79px;height:13px;max-width:none"><img src="assets/logos/logo_06.svg" alt="" width="67" height="32" style="width:67px;height:32px;max-width:none"><img src="assets/logos/logo_07.svg" alt="" width="110" height="31" style="width:110px;height:31px;max-width:none"><img src="assets/logos/logo_08.svg" alt="" width="108" height="24" style="width:108px;height:24px;max-width:none"><img src="assets/logos/logo_09.svg" alt="" width="70" height="26" style="width:70px;height:26px;max-width:none"><img src="assets/logos/logo_10.svg" alt="" width="90" height="20" style="width:90px;height:20px;max-width:none"><img src="assets/logos/logo_11.svg" alt="" width="127" height="21" style="width:127px;height:21px;max-width:none"><img src="assets/logos/logo_12.svg" alt="" width="105" height="27" style="width:105px;height:27px;max-width:none"><img src="assets/logos/logo_13.svg" alt="" width="103" height="25" style="width:103px;height:25px;max-width:none"><img src="assets/logos/logo_14.svg" alt="" width="136" height="35" style="width:136px;height:35px;max-width:none"></div><div class="mqt" aria-hidden="true"><img src="assets/logos/logo_01.svg" alt="" width="88" height="31" style="width:88px;height:31px;max-width:none"><img src="assets/logos/logo_02.svg" alt="" width="76" height="15" style="width:76px;height:15px;max-width:none"><img src="assets/logos/logo_03.svg" alt="" width="95" height="19" style="width:95px;height:19px;max-width:none"><img src="assets/logos/logo_04.svg" alt="" width="30" height="28" style="width:30px;height:28px;max-width:none"><img src="assets/logos/logo_05.svg" alt="" width="79" height="13" style="width:79px;height:13px;max-width:none"><img src="assets/logos/logo_06.svg" alt="" width="67" height="32" style="width:67px;height:32px;max-width:none"><img src="assets/logos/logo_07.svg" alt="" width="110" height="31" style="width:110px;height:31px;max-width:none"><img src="assets/logos/logo_08.svg" alt="" width="108" height="24" style="width:108px;height:24px;max-width:none"><img src="assets/logos/logo_09.svg" alt="" width="70" height="26" style="width:70px;height:26px;max-width:none"><img src="assets/logos/logo_10.svg" alt="" width="90" height="20" style="width:90px;height:20px;max-width:none"><img src="assets/logos/logo_11.svg" alt="" width="127" height="21" style="width:127px;height:21px;max-width:none"><img src="assets/logos/logo_12.svg" alt="" width="105" height="27" style="width:105px;height:27px;max-width:none"><img src="assets/logos/logo_13.svg" alt="" width="103" height="25" style="width:103px;height:25px;max-width:none"><img src="assets/logos/logo_14.svg" alt="" width="136" height="35" style="width:136px;height:35px;max-width:none"></div></div></section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>got an idea or project in mind?</h2>
+    <p class="sub">Drop me a message</p>
+    <a class="mail" href="mailto:Bevin.vanrooyen@gmail.com">Bevin.vanrooyen@gmail.com</a>
+    <a href="tel:+27739192062">+27 73 919 2062</a>
+  </div>
+  <form id="f">
+    <label>Your Name <em>(required)</em><input name="name" required autocomplete="name"></label>
+    <label>Email <em>(required)</em><input name="email" type="email" required autocomplete="email"></label>
+    <label>Project Subject<small>please tell me as much as you can about the project, feel free to add links to your website and social media!</small>
+      <select name="subject"><option value="">Select an option</option><option>Brand identity</option><option>Brochure / print design</option><option>Motion graphics</option><option>Illustration</option><option>Other</option></select></label>
+    <label>Your budget <em>(required)</em><small>please keep in mind that brand identity projects begin at minimum of $3k</small>
+      <select name="budget" required><option value="">Select an option</option><option>$3k – $5k</option><option>$5k – $10k</option><option>$10k+</option></select></label>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<script>
+// Videos: silent, no controls, looping forever; restart if the browser ever pauses them
+const vids=[...document.querySelectorAll('video')];
+vids.forEach(v=>{v.muted=true;v.controls=false;v.loop=true;
+  v.addEventListener('ended',()=>{v.currentTime=0;v.play()});
+  v.addEventListener('pause',()=>{if(!document.hidden)v.play().catch(()=>{})});
+  v.addEventListener('contextmenu',e=>e.preventDefault());});
+const kick=()=>vids.forEach(v=>v.play().catch(()=>{}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+window.addEventListener('load',kick);
+// Form: sends the enquiry straight to Bevin's inbox with the subject "new potential client"
+(function(){const f=document.getElementById('f');if(!f)return;
+const to='Bevin.vanrooyen@gmail.com',SUBJ='new potential client';
+let msg=f.querySelector('.msg');if(!msg){msg=document.createElement('p');msg.className='msg';msg.setAttribute('role','status');f.appendChild(msg)}
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const d=new FormData(f),btn=f.querySelector('button[type=submit]');
+  if(d.get('_honey'))return;
+  const body={name:d.get('name'),email:d.get('email'),project_subject:d.get('subject')||'Not specified',budget:d.get('budget'),_subject:SUBJ,_template:'table',_captcha:'false'};
+  btn.disabled=true;msg.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw new Error('send failed');
+    f.reset();msg.textContent='Thank you, your message has been sent. I will be in touch soon.';
+  }catch(err){
+    msg.textContent='Opening your email app so you can send it directly…';
+    location.href='mailto:'+to+'?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(`Name: ${body.name}
+Email: ${body.email}
+Project: ${body.project_subject}
+Budget: ${body.budget}`);
+  }finally{btn.disabled=false}
+});})();
+</script>
+<script>
+// Click-through gallery: arrows jump to the next / previous image (wraps around), swipe on touch, arrow keys when focused
+(function(){const car=document.getElementById('car');if(!car)return;
+  const sl=[...car.querySelectorAll('.sl')];let i=0;
+  function go(n){sl[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');}
+  car.querySelector('.pv').addEventListener('click',()=>go(i-1));
+  car.querySelector('.nx').addEventListener('click',()=>go(i+1));
+  car.tabIndex=0;car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+  let x0=null;car.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  car.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(d<0?i+1:i-1);x0=null});
+})();
+</script>
+<script>
+// Fade each block in from black the first time it scrolls into view
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const els=[...document.querySelectorAll('main > *:not(#car), .clients, .contact')];
+  document.documentElement.classList.add('fx-on');
+  els.forEach(e=>e.classList.add('fx'));
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:0.04,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+</script>
+<script>
+// Parallax: [data-px] boxes drift their image slower than the page while scrolling past
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const boxes=[...document.querySelectorAll('[data-px]')];if(!boxes.length)return;
+  let t=false;
+  function upd(){t=false;const vh=innerHeight;
+    boxes.forEach(b=>{const r=b.getBoundingClientRect();if(r.bottom<-150||r.top>vh+150)return;
+      const p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2),k=parseFloat(b.dataset.px)||0.1;
+      b.querySelector('img').style.setProperty('--py',(Math.max(-1,Math.min(1,p))*-b.clientHeight*k)+'px');});}
+  addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd);addEventListener('load',upd);upd();
+})();
+</script>
+<script>
+(function(){const a=document.querySelector('aside');if(!a)return;
+function chk(){a.classList.toggle('end',a.scrollHeight-a.scrollTop-a.clientHeight<4)}
+a.addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
+const on=a.querySelector('.side.on');if(on&&a.scrollHeight>a.clientHeight){const r=on.getBoundingClientRect(),ar=a.getBoundingClientRect();if(r.bottom>ar.bottom-110)a.scrollTop=on.offsetTop-80;chk()}
+})();
+</script>
+</body>
+</html>
